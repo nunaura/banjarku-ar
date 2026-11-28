@@ -276,7 +276,7 @@ function scan(){
  <div id="info" class="card">Belum ada kartu terdeteksi.</div>
  <label>Tanpa kamera? Pilih kartu: <select id="man"><option value="">Pilih kartu...</option>${V.map(v=>`<option value="${v.id}">${v.b}</option>`).join('')}</select></label>`;
  const st=$('#stage'),w=st.clientWidth,h=st.clientHeight;
- R=new THREE.WebGLRenderer({alpha:true,antialias:true});R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.setSize(w,h);R.setClearColor(0x000000,0);R.domElement.style.cssText='position:absolute;inset:0;z-index:2;pointer-events:none';st.appendChild(R.domElement);
+ R=new THREE.WebGLRenderer({alpha:true,antialias:true});R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.setSize(w,h);R.setClearColor(0x000000,0);R.domElement.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none';st.appendChild(R.domElement);
  SC=new THREE.Scene();CM=new THREE.OrthographicCamera(0,w,h,0,-1000,1000);
  SC.add(new THREE.AmbientLight(0xffffff,.7));const L=new THREE.DirectionalLight(0xffffff,.9);L.position.set(1,1,2);SC.add(L);
  $('#man').onchange=e=>{const v=V.find(z=>z.id===e.target.value);if(v){hold=true;show3(v,w/2,h/2,Math.min(w,h)*.55)}};
